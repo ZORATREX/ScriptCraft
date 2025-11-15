@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддерживаемые расширения - ScriptCraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #cccccc;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #252526;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007acc;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #007acc;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #007acc;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #005a9e;
+        }
+
+        .extensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .extension-card {
+            background: #2d2d30;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #007acc;
+            transition: transform 0.2s;
+        }
+
+        .extension-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .extension-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .extension-name {
+            font-weight: bold;
+            color: #569CD6;
+            margin-bottom: 5px;
+        }
+
+        .extension-desc {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .category {
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3e3e42;
+            color: #569CD6;
+            font-size: 1.3em;
+        }
+
+        .info-box {
+            background: #2d2d30;
+            border: 1px solid #3e3e42;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            color: #569CD6;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #3e3e42;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">⬅️ Назад к редактору</a>
+        
+        <div class="header">
+            <h1>📁 Поддерживаемые расширения</h1>
+            <p>ScriptCraft работает со следующими типами файлов</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Информация</h3>
+            <p>ScriptCraft поддерживает редактирование и предпросмотр файлов с указанными расширениями. 
+               Для других типов файлов доступно только скачивание и загрузка.</p>
+        </div>
+
+        <h2 class="category">🌐 Веб-разработка</h2>
+        <div class="extensions-grid">
+            <div class="extension-card">
+                <div class="extension-icon">📄</div>
+                <div class="extension-name">.html / .htm</div>
+                <div class="extension-desc">HTML файлы с подсветкой синтаксиса и предпросмотром</div>
+            </div>
+            <div class="extension-card">
+                <div class="extension-icon">🎨</div>
+                <div class="extension-name">.css</div>
+                <div class="extension-desc">CSS стили с подсветкой синтаксиса</div>
+            </div>
+            <div class="extension-card">
+                <div class="extension-icon">⚡</div>
+                <div class="extension-name">.js</div>
+                <div class="extension-desc">JavaScript файлы с подсветкой синтаксиса</div>
+            </div>
+        </div>
+
+        <h2 class="category">📝 Текстовые файлы</h2>
+        <div class="extensions-grid">
+            <div class="extension-card">
+                <div class="extension-icon">📋</div>
+                <div class="extension-name">.txt</div>
+                <div class="extension-desc">Простой текстовый формат</div>
+            </div>
+            <div class="extension-card">
+                <div class="extension-icon">📖</div>
+                <div class="extension-name">.md</div>
+                <div class="extension-desc">Markdown файлы</div>
+            </div>
+        </div>
+
+        <h2 class="category">🔧 Данные и конфигурация</h2>
+        <div class="extensions-grid">
+            <div class="extension-card">
+                <div class="extension-icon">📊</div>
+                <div class="extension-name">.json</div>
+                <div class="extension-desc">JSON данные с подсветкой синтаксиса</div>
+            </div>
+            <div class="extension-card">
+                <div class="extension-icon">📐</div>
+                <div class="extension-name">.xml</div>
+                <div class="extension-desc">XML файлы с подсветкой синтаксиса</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🚀 Скоро в обновлениях</h3>
+            <p>Мы постоянно работаем над добавлением поддержки новых форматов. 
+               В следующих версиях планируется поддержка: .py, .php, .java, .cpp и других популярных языков программирования.</p>
+        </div>
+
+        <div class="footer">
+            <p>ScriptCraft &copy; 2024 | ZoraTrex & Assistant</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptCraft</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <!-- Панель инструментов -->
+    <div class="toolbar">
+        <button class="btn" id="newFile">📄 Создать файл</button>
+        <button class="btn" id="newFolder">📁 Создать папку</button>
+        <button class="btn" id="uploadFile">📤 Загрузить файл</button>
+        <button class="btn" id="uploadFolder">📁 Загрузить папку</button>
+        <button class="btn" id="downloadFile" disabled>💾 Скачать файл</button>
+        <button class="btn" id="downloadAll">📦 Скачать все файлы</button>
+        <button class="btn" id="previewBtn" disabled>👁️ Просмотр</button>
+        <button class="btn" id="backBtn" disabled>⬅️ Назад</button>
+    </div>
+
+    <div class="container">
+        <!-- Боковая панель с файлами -->
+        <div class="sidebar">
+            <div class="file-tree" id="fileTree">
+                <div class="empty-state">
+                    <h3>Нет файлов</h3>
+                    <p>Создайте новый файл или загрузите существующий</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная область редактора -->
+        <div class="editor-area" id="editorArea">
+            <div class="tabs" id="tabsContainer">
+                <!-- Вкладки будут здесь -->
+            </div>
+            <div class="code-editor">
+                <textarea id="codeEditor" placeholder="Создайте или откройте файл для редактирования..." disabled></textarea>
+            </div>
+        </div>
+
+        <!-- Область предпросмотра -->
+        <div class="preview-area" id="previewArea">
+            <iframe id="previewFrame"></iframe>
+        </div>
+    </div>
+
+    <!-- Скрытые input'ы для загрузки -->
+    <input type="file" id="fileInput" class="file-input" multiple>
+    <input type="file" id="folderInput" class="file-input" webkitdirectory multiple>
+
+    <script src="Work/html.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

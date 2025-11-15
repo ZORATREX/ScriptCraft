@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1e1e1e;
+    color: #cccccc;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Панель инструментов */
+.toolbar {
+    background: #2d2d30;
+    padding: 10px;
+    border-bottom: 1px solid #3e3e42;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background: #0e639c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #1177bb;
+}
+
+.btn:disabled {
+    background: #5a5a5a;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: #388a34;
+}
+
+.btn-success:hover {
+    background: #4ca146;
+}
+
+/* Основной контейнер */
+.container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Боковая панель с файлами */
+.sidebar {
+    width: 280px;
+    background: #252526;
+    border-right: 1px solid #3e3e42;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.file-tree {
+    list-style: none;
+}
+
+.file-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0;
+}
+
+.file-item:hover {
+    background: #2a2d2e;
+}
+
+.file-item.active {
+    background: #37373d;
+}
+
+.file-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    text-align: center;
+}
+
+.file-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.file-item:hover .file-actions {
+    opacity: 1;
+}
+
+.file-action-btn {
+    background: none;
+    border: none;
+    color: #cccccc;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 2px;
+    font-size: 12px;
+}
+
+.file-action-btn:hover {
+    background: #3e3e42;
+}
+
+/* Область редактора */
+.editor-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Вкладки */
+.tabs {
+    background: #2d2d30;
+    display: flex;
+    border-bottom: 1px solid #3e3e42;
+    min-height: 35px;
+}
+
+.tab {
+    padding: 8px 16px;
+    background: #2d2d30;
+    border-right: 1px solid #3e3e42;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.tab.active {
+    background: #1e1e1e;
+}
+
+.tab-close {
+    margin-left: 8px;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 2px;
+    font-size: 16px;
+}
+
+.tab-close:hover {
+    background: #3e3e42;
+}
+
+/* Редактор кода */
+.code-editor {
+    flex: 1;
+    background: #1e1e1e;
+    overflow: hidden;
+}
+
+#codeEditor {
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border: none;
+    padding: 20px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+}
+
+/* Область предпросмотра */
+.preview-area {
+    flex: 1;
+    background: white;
+    border-left: 1px solid #3e3e42;
+    display: none;
+}
+
+.preview-area iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.split-view {
+    display: flex;
+}
+
+/* Скрытые элементы */
+.file-input {
+    display: none;
+}
+
+/* Статус бар */
+.status-bar {
+    background: #007acc;
+    padding: 5px 10px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Пустое состояние */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #888;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+/* Контекстное меню */
+.context-menu {
+    position: absolute;
+    background: #2d2d30;
+    border: 1px solid #3e3e42;
+    border-radius: 3px;
+    padding: 5px 0;
+    z-index: 1000;
+}
+
+.context-menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.context-menu-item:hover {
+    background: #3e3e42;
+}
